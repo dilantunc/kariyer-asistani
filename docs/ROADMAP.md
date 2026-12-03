@@ -5,7 +5,8 @@ Tempo: günde ~1 saat. Her hafta sonunda çalışan bir sürüm GitHub'a gönder
 ## Hafta 1: İskelet ve günlük çalışma
 - [x] Next.js + TypeScript + Tailwind kurulumu
 - [x] Günlük çalışma sayfası (kayıt, seri, haftalık toplam)
-- [x] Ana profil (`src/data/profile.json`) ve profil sayfası
+- [x] Ana profil (`src/data/profile.json`, LinkedIn ile birebir) ve profil sayfası
+- [x] GitHub push günlerinin seriye otomatik sayılması
 - [ ] Projeyi yerelde çalıştır, kodu oku ve anla
 - [ ] GitHub'a ilk gönderim
 - [ ] Vercel'e yükle, canlı link al

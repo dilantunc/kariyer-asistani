@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { StudyEntry } from "@/lib/types";
 import { localStudyStore as store } from "@/lib/storage";
 import { currentStreak, minutesLast7Days, minutesOn, toDateKey } from "@/lib/streak";
+import { fetchPushDays, GITHUB_USERNAME } from "@/lib/github";
 
 const DAILY_GOAL = 60; // dakika
 
@@ -13,9 +14,14 @@ export default function StudyTracker() {
   const [minutes, setMinutes] = useState(60);
   const [topic, setTopic] = useState("");
   const [note, setNote] = useState("");
+  const [pushDays, setPushDays] = useState<Record<string, number>>({});
+  const [githubError, setGithubError] = useState(false);
 
   useEffect(() => {
     store.list().then(setEntries);
+    fetchPushDays()
+      .then(setPushDays)
+      .catch(() => setGithubError(true));
   }, []);
 
   async function handleSubmit(e: React.FormEvent) {
@@ -34,20 +40,32 @@ export default function StudyTracker() {
 
   const todayKey = toDateKey(new Date());
   const today = minutesOn(entries, todayKey);
-  const streak = currentStreak(entries);
+  const pushesToday = pushDays[todayKey] ?? 0;
+  const streak = currentStreak(entries, new Date(), Object.keys(pushDays));
+  const studiedToday = today > 0 || pushesToday > 0;
   const week = minutesLast7Days(entries);
 
   return (
     <div className="space-y-8">
       <h1 className="text-2xl font-semibold">Günlük Çalışma</h1>
 
-      <section className="grid grid-cols-3 gap-3 text-center">
+      <section className="grid grid-cols-2 gap-3 text-center sm:grid-cols-4">
         <Stat label="Seri" value={`${streak} gün`} />
         <Stat label="Bugün" value={`${today} / ${DAILY_GOAL} dk`} />
         <Stat label="Son 7 gün" value={`${week} dk`} />
+        <Stat label="GitHub (bugün)" value={githubError ? "—" : `${pushesToday} push`} />
       </section>
 
-      {today === 0 && (
+      <p className="text-xs text-neutral-500">
+        Seriye hem buradaki kayıtlar hem de{" "}
+        <a href={`https://github.com/${GITHUB_USERNAME}`} className="underline">
+          GitHub
+        </a>
+        &apos;a push yaptığın günler sayılır.
+        {githubError && " GitHub verisi şu an alınamadı."}
+      </p>
+
+      {!studiedToday && (
         <p className="rounded-md bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-200">
           Bugün henüz kayıt yok. {streak > 0 ? `${streak} günlük serini bozma, ` : ""}küçük bir adım bile sayılır.
         </p>
