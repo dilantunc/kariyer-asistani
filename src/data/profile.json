@@ -1,0 +1,93 @@
+{
+  "name": "Dilan Tunç",
+  "headline": "Frontend Developer | React, TypeScript, TailwindCSS | AI-Oriented Software Developer",
+  "location": "Türkiye",
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/dilan-tunc",
+    "github": "https://github.com/dilantunc"
+  },
+  "summary": "Mühendislik altyapımı yapay zeka teknolojileri alanında geliştirmeye odaklanıyor, bu alandaki güncel gelişmeleri yakından takip ederek teknik yetkinliklerimi sürekli ilerletiyorum. Yapay zekaya duyduğum ilgi doğrultusunda, öğrendiğim bilgileri yenilikçi çözümler üretmek ve dijital dönüşüm süreçlerine katkı sağlamak amacıyla kullanmayı hedefliyorum.\n\nWtech bünyesinde yürüttüğüm Eğitim Gözetmenliği rolü, ekip çalışması, koordinasyon ve teknoloji odaklı öğrenme süreçlerinin yönetimi konularında deneyim kazanmamı sağlayarak bu gelişim yolculuğumu desteklemektedir.\n\nTeknolojiyi yalnızca teknik bir araç olarak değil, aynı zamanda toplumsal fayda üreten bir değer olarak görüyor; disiplinler arası çalışmalarda aktif rol alabileceğim projelerde yer almayı önemsiyorum.",
+  "education": [
+    { "school": "Harran Üniversitesi", "degree": "Lisans, Bilgisayar Mühendisliği", "start": "2020", "end": "2024" },
+    { "school": "Çankırı Karatekin Üniversitesi", "degree": "Yüksek Lisans, Occupational Safety and Health Technology/Technician", "start": "2025-09", "end": "2026-07" }
+  ],
+  "experience": [
+    {
+      "title": "Bilgisayar Mühendisi",
+      "company": "Nujen Yapı İnşaat İthalat İhracat Sanayi Ticaret Limited Şirketi",
+      "type": "Tam zamanlı",
+      "start": "2026-08",
+      "end": null,
+      "location": "Kızıltepe, Mardin, Türkiye · Ofiste",
+      "bullets": []
+    },
+    {
+      "title": "Eğitim Gözetmeni",
+      "company": "Wtech Platform",
+      "type": "Yarı zamanlı",
+      "start": "2025-11",
+      "end": "2026-06",
+      "location": "Uzaktan",
+      "bullets": []
+    },
+    {
+      "title": "Frontend Developer Intern",
+      "company": "Lotus AI Yapay Zeka ve Bilişim Çözümleri A.Ş.",
+      "type": "Stajyer",
+      "start": "2024-07",
+      "end": "2024-09",
+      "location": "",
+      "bullets": [
+        "Yapay zeka modelinin ürettiği verileri kullanıcı arayüzünde göstermek için React.js gibi modern web teknolojileriyle çalıştım.",
+        "Tasarımın kullanıcı dostu ve mobil uyumlu olması için HTML, CSS ve bazen TailwindCSS gibi araçlar kullandım.",
+        "Geliştirme sürecinde görev aldığım bölümlerde düzenli olarak testler yaptım ve iyileştirme önerilerinde bulundum."
+      ]
+    },
+    {
+      "title": "Robotic Process Automation Trainee",
+      "company": "Wtech Platform",
+      "type": "Stajyer",
+      "start": "2024-02",
+      "end": "2024-07",
+      "location": "Online · Uzaktan",
+      "bullets": []
+    },
+    {
+      "title": "Gönüllü Matematik Öğretmeni",
+      "company": "Okul Destek Derneği",
+      "type": "Dönemsel",
+      "start": "2023-09",
+      "end": "2024-06",
+      "location": "Uzaktan",
+      "bullets": []
+    },
+    {
+      "title": "Information Technology Intern",
+      "company": "Mardin Artuklu Üniversitesi Bilgi İşlem Daire Başkanlığı",
+      "type": "Stajyer",
+      "start": "2020-06",
+      "end": "2020-08",
+      "location": "Mardin, Türkiye · Ofiste",
+      "bullets": []
+    }
+  ],
+  "certifications": [
+    { "name": "Gönüllü Eğitmen Sertifikası", "issuer": "Okul Destek Derneği", "date": "2026-05" },
+    { "name": "Google Proje Yönetimi Profesyonel Sertifikası", "issuer": "Google", "date": "2026-07" },
+    { "name": "Güçlü Kadınlarla Dijital Yarınlar - Big Data Eğitimi - 2026", "issuer": "Teknolojide Kadın Derneği", "date": "2026-07" },
+    { "name": "Proje Planlaması: Her Şeyi Bir Araya Getirmek", "issuer": "Google", "date": "2026-03" },
+    { "name": "Başlangıç Seviye Frontend Web Development Patikası", "issuer": "Patika.dev", "date": "2024-09" },
+    { "name": "ODD Kuşaklar Arası Gelişim Köprüsü Mentorluk Programı - Menti Sertifika", "issuer": "Banay Akademi", "date": "2024-07" },
+    { "name": "23-24 Gönüllü Eğitmenleri", "issuer": "Okul Destek Derneği", "date": "2024-05" },
+    { "name": "MardinUp 2024", "issuer": "Türkiye Girişimcilik Vakfı", "date": "2024-05" },
+    { "name": "Menti Eğitimi: Geleceğin Mentorlarına Merhaba", "issuer": "Banay Akademi", "date": "2024-04" },
+    { "name": "Robotic Process Automation with Robusta RPA - Level 1", "issuer": "Robusta Cognitive Automation", "date": "2024-04" }
+  ],
+  "skills": {
+    "technical": ["React.js", "JavaScript", "TypeScript", "TailwindCSS", "HTML", "CSS", "Python", "Makine Öğrenimi", "İstemci Tarafı", "Mühendislik"],
+    "tools": ["Robotik Süreç Otomasyonu (RPA)"],
+    "soft": ["Ekip Çalışması", "İletişim", "Proje Planlama", "Proje Yönetimi", "Gönüllü Çalışma"]
+  },
+  "languages": [],
+  "projects": []
+}
