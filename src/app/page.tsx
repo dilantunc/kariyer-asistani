@@ -2,7 +2,7 @@ import Link from "next/link";
 
 const cards = [
   { href: "/calisma", title: "Günlük Çalışma", text: "Bugün ne çalıştığını kaydet, serini koru.", ready: true },
-  { href: "/ilan-analizi", title: "İlan Analizi", text: "İlanı yapıştır, eşleşme oranını ve eksiklerini gör.", ready: false },
+  { href: "/ilan-analizi", title: "İlan Analizi", text: "İlanı yapıştır, eşleşme oranını ve eksiklerini gör.", ready: true },
   { href: "/cv", title: "CV Uyarlama", text: "İlana göre ATS uyumlu CV üret, DOCX indir.", ready: false },
   { href: "/profil", title: "Profil", text: "Tüm çıktıların beslendiği ana profil bilgileri.", ready: true },
 ];

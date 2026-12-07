@@ -7,15 +7,15 @@ Tempo: günde ~1 saat. Her hafta sonunda çalışan bir sürüm GitHub'a gönder
 - [x] Günlük çalışma sayfası (kayıt, seri, haftalık toplam)
 - [x] Ana profil (`src/data/profile.json`, LinkedIn ile birebir) ve profil sayfası
 - [x] GitHub commit günlerinin seriye otomatik sayılması
-- [ ] Projeyi yerelde çalıştır, kodu oku ve anla
-- [ ] GitHub'a ilk gönderim
-- [ ] Vercel'e yükle, canlı link al
+- [x] GitHub'a ilk gönderim
+- [x] Vercel'e yükle: https://kariyer-asistani-nine.vercel.app
 
 ## Hafta 2: İlan analizi
-- [ ] Gemini API anahtarı ve sunucu tarafı API route
-- [ ] İlandan gereksinimleri yapılandırılmış JSON olarak ayıklama
-- [ ] Profille karşılaştırma ve eşleşme formülü (zorunlu / tercih edilen ağırlıkları)
-- [ ] Sonuç ekranı: güçlü yönler, eksikler, başvuru önerisi
+- [x] Gemini API anahtarı ve sunucu tarafı API route (`/api/analiz`)
+- [x] İlandan gereksinimleri yapılandırılmış JSON olarak ayıklama
+- [x] Profille karşılaştırma, alıntı doğrulaması ve eşleşme formülü (%70 zorunlu / %30 tercih edilen)
+- [x] Sonuç ekranı: eşleşen ve eksik şartlar, başvuru önerisi
+- [ ] Gerçek ilanlarla test
 
 ## Hafta 3: CV uyarlama
 - [ ] İlana göre deneyim ve proje seçimi / sıralama
