@@ -16,13 +16,13 @@ function addDays(d: Date, n: number): Date {
 
 /**
  * Üst üste çalışılan gün sayısı.
- * Elle girilen kayıtlar ve extraDays (GitHub push günleri) birlikte sayılır.
+ * Elle girilen kayıtlar ve extraDays (GitHub commit günleri) birlikte sayılır.
  * Bugün henüz kayıt yoksa seri dünden itibaren sayılır (gün bitmeden seri bozulmaz).
  */
 export function currentStreak(
   entries: StudyEntry[],
   today: Date = new Date(),
-  extraDays: Iterable<string> = [], // ör. GitHub'a push yapılan günler
+  extraDays: Iterable<string> = [], // ör. GitHub'a commit atılan günler
 ): number {
   const days = new Set([...entries.filter((e) => e.minutes > 0).map((e) => e.date), ...extraDays]);
   let cursor = days.has(toDateKey(today)) ? today : addDays(today, -1);

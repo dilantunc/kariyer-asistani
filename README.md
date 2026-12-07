@@ -9,7 +9,7 @@
 | Özellik | Durum |
 |---|---|
 | Günlük çalışma kaydı, seri (streak) ve haftalık toplam | ✅ |
-| GitHub'a push yapılan günlerin seriye otomatik sayılması | ✅ |
+| GitHub'a commit atılan günlerin seriye otomatik sayılması | ✅ |
 | Ana profil (tüm çıktıların tek kaynağı) | ✅ |
 | İlan analizi ve eşleşme yüzdesi (Gemini API) | ⏳ |
 | İlana göre CV uyarlama ve DOCX çıktı | ⏳ |

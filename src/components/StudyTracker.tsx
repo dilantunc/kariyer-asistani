@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import type { StudyEntry } from "@/lib/types";
 import { localStudyStore as store } from "@/lib/storage";
 import { currentStreak, minutesLast7Days, minutesOn, toDateKey } from "@/lib/streak";
-import { fetchPushDays, GITHUB_USERNAME } from "@/lib/github";
+import { fetchCommitDays, GITHUB_USERNAME } from "@/lib/github";
 
 const DAILY_GOAL = 60; // dakika
 
@@ -14,13 +14,13 @@ export default function StudyTracker() {
   const [minutes, setMinutes] = useState(60);
   const [topic, setTopic] = useState("");
   const [note, setNote] = useState("");
-  const [pushDays, setPushDays] = useState<Record<string, number>>({});
+  const [commitDays, setCommitDays] = useState<Record<string, number>>({});
   const [githubError, setGithubError] = useState(false);
 
   useEffect(() => {
     store.list().then(setEntries);
-    fetchPushDays()
-      .then(setPushDays)
+    fetchCommitDays()
+      .then(setCommitDays)
       .catch(() => setGithubError(true));
   }, []);
 
@@ -40,9 +40,9 @@ export default function StudyTracker() {
 
   const todayKey = toDateKey(new Date());
   const today = minutesOn(entries, todayKey);
-  const pushesToday = pushDays[todayKey] ?? 0;
-  const streak = currentStreak(entries, new Date(), Object.keys(pushDays));
-  const studiedToday = today > 0 || pushesToday > 0;
+  const commitsToday = commitDays[todayKey] ?? 0;
+  const streak = currentStreak(entries, new Date(), Object.keys(commitDays));
+  const studiedToday = today > 0 || commitsToday > 0;
   const week = minutesLast7Days(entries);
 
   return (
@@ -53,7 +53,7 @@ export default function StudyTracker() {
         <Stat label="Seri" value={`${streak} gün`} />
         <Stat label="Bugün" value={`${today} / ${DAILY_GOAL} dk`} />
         <Stat label="Son 7 gün" value={`${week} dk`} />
-        <Stat label="GitHub (bugün)" value={githubError ? "—" : `${pushesToday} push`} />
+        <Stat label="GitHub (bugün)" value={githubError ? "—" : `${commitsToday} commit`} />
       </section>
 
       <p className="text-xs text-neutral-500">
@@ -61,7 +61,7 @@ export default function StudyTracker() {
         <a href={`https://github.com/${GITHUB_USERNAME}`} className="underline">
           GitHub
         </a>
-        &apos;a push yaptığın günler sayılır.
+        &apos;a commit attığın günler sayılır.
         {githubError && " GitHub verisi şu an alınamadı."}
       </p>
 
