@@ -7,12 +7,20 @@ import {
   type Extraction,
 } from "@/lib/analysis";
 
-const MODEL = process.env.GEMINI_MODEL || "gemini-3.8-flash";
+// Sırayla denenecek modeller: ana model yoğunsa veya bulunamazsa bir sonrakine geçilir
+const MODELS = [
+  process.env.GEMINI_MODEL || "gemini-3.8-flash",
+  "gemini-flash-latest",
+  "gemini-flash-lite-latest",
+].filter((m, i, all) => all.indexOf(m) === i);
 const MIN_LEN = 100;
 const MAX_LEN = 15000;
-const RETRY_DELAYS_MS = [2000, 5000]; // 503/429 gelirse 2 kez daha dene
+const RETRY_DELAYS_MS = [2000]; // her model için 503/429 gelirse 1 kez daha dene
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const canFallback = (err: unknown) =>
+  err instanceof ApiError &&
+  (err.status === 503 || err.status === 429 || err.status === 404);
 const isTemporary = (err: unknown) =>
   err instanceof ApiError && (err.status === 503 || err.status === 429);
 
@@ -65,21 +73,41 @@ export async function POST(req: Request) {
 
   const profileText = JSON.stringify(profile);
 
-  try {
-    const ai = new GoogleGenAI({ apiKey });
-    const response = await withRetry(() =>
-      ai.models.generateContent({
-        model: MODEL,
-        contents: buildPrompt(jobAd, profileText),
-        config: {
-          temperature: 0,
-          responseMimeType: "application/json",
-          responseJsonSchema: extractionSchema,
-        },
-      }),
-    );
+  const ai = new GoogleGenAI({ apiKey });
+  const contents = buildPrompt(jobAd, profileText);
+  let lastError: unknown;
 
-    const extraction = JSON.parse(response.text ?? "") as Extraction;
+  for (const model of MODELS) {
+    try {
+      const response = await withRetry(() =>
+        ai.models.generateContent({
+          model,
+          contents,
+          config: {
+            temperature: 0,
+            responseMimeType: "application/json",
+            responseJsonSchema: extractionSchema,
+          },
+        }),
+      );
+      return handleResponse(response.text, model);
+    } catch (err) {
+      lastError = err;
+      const status = err instanceof ApiError ? err.status : "-";
+      console.error(
+        `Analiz hatası (model: ${model}, status: ${status}):`,
+        err instanceof Error ? err.message : err,
+      );
+      if (!canFallback(err)) break; // anahtar hatası gibi durumlarda diğer modelleri denemenin anlamı yok
+    }
+  }
+
+  return errorResponse(lastError);
+}
+
+function handleResponse(text: string | undefined, model: string) {
+  try {
+    const extraction = JSON.parse(text ?? "") as Extraction;
     if (
       !Array.isArray(extraction.requirements) ||
       extraction.requirements.length === 0
@@ -93,24 +121,25 @@ export async function POST(req: Request) {
       );
     }
 
-    return Response.json(scoreAnalysis(extraction, profile));
-  } catch (err) {
-    const status = err instanceof ApiError ? err.status : undefined;
-    console.error(
-      `Analiz hatası (model: ${MODEL}, status: ${status ?? "-"}):`,
-      err instanceof Error ? err.message : err,
+    return Response.json({ ...scoreAnalysis(extraction, profile), model });
+  } catch {
+    return Response.json(
+      { error: "Gemini'den gelen yanıt okunamadı. Tekrar dene." },
+      { status: 502 },
     );
-
-    let message = "Analiz sırasında bir hata oluştu.";
-    if (status === 503)
-      message = "Gemini şu an çok yoğun. Birkaç dakika sonra tekrar dene.";
-    else if (status === 429)
-      message =
-        "Gemini kullanım sınırına ulaşıldı. Biraz bekleyip tekrar dene.";
-    else if (status === 404)
-      message = `Model bulunamadı (${MODEL}). GEMINI_MODEL ayarını kontrol et.`;
-    else if (status === 400 || status === 403)
-      message = "Gemini isteği reddetti. API anahtarını kontrol et.";
-    return Response.json({ error: message }, { status: 502 });
   }
+}
+
+function errorResponse(err: unknown) {
+  const status = err instanceof ApiError ? err.status : undefined;
+  let message = "Analiz sırasında bir hata oluştu.";
+  if (status === 503)
+    message = "Gemini şu an çok yoğun. Birkaç dakika sonra tekrar dene.";
+  else if (status === 429)
+    message = "Gemini kullanım sınırına ulaşıldı. Biraz bekleyip tekrar dene.";
+  else if (status === 404)
+    message = "Model bulunamadı. GEMINI_MODEL ayarını kontrol et.";
+  else if (status === 400 || status === 403)
+    message = "Gemini isteği reddetti. API anahtarını kontrol et.";
+  return Response.json({ error: message }, { status: 502 });
 }

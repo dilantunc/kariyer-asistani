@@ -27,6 +27,7 @@ export type AnalysisResult = Extraction & {
   preferredScore: number | null; // tercih edilen şart yoksa null
   recommendation: Recommendation;
   rejectedEvidence: string[]; // profilde bulunamadığı için reddedilen eşleşmeler
+  model?: string; // yanıtı veren Gemini modeli
 };
 
 export const WEIGHTS = { required: 0.7, preferred: 0.3 } as const;

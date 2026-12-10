@@ -105,6 +105,8 @@ function Result({ result }: { result: AnalysisResult }) {
           Doğrulanamadığı için eksik sayılanlar: {result.rejectedEvidence.join(", ")}
         </p>
       )}
+
+      {result.model && <p className="text-xs text-neutral-500">Model: {result.model}</p>}
     </div>
   );
 }
