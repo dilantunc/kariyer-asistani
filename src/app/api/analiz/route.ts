@@ -10,8 +10,10 @@ import {
 // Sırayla denenecek modeller: ana model yoğunsa veya bulunamazsa bir sonrakine geçilir
 const MODELS = [
   process.env.GEMINI_MODEL || "gemini-3.8-flash",
-  "gemini-flash-latest",
-  "gemini-flash-lite-latest",
+  // Yedekler: /api/modeller listesinde (v1) gerçekten bulunan modeller
+  "gemini-3.7-flash",
+  "gemini-3.5-flash",
+  "gemini-2.5-flash",
 ].filter((m, i, all) => all.indexOf(m) === i);
 const MIN_LEN = 100;
 const MAX_LEN = 15000;
